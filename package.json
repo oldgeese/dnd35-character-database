@@ -3,8 +3,9 @@
     "build:dev": "env NODE_ENV=production FIREBASE_ENV=dev webpack",
     "build:prod": "env NODE_ENV=production FIREBASE_ENV=prod webpack",
     "start": "env NODE_ENV=development webpack serve",
-    "test": "pnpm test:unit && pnpm --filter dnd35-functions test:unit && pnpm --filter dnd35-functions build && firebase emulators:exec --only firestore,functions --project demo-dnd35 'pnpm --filter dnd35-functions test:emu'",
+    "test": "pnpm typecheck:test && pnpm test:unit && pnpm --filter dnd35-functions test:unit && pnpm --filter dnd35-functions build && firebase emulators:exec --only firestore,functions --project demo-dnd35 'pnpm --filter dnd35-functions test:emu'",
     "test:unit": "node --test 'src/**/*.test.ts'",
+    "typecheck:test": "tsc -p tsconfig.test.json",
     "lint": "eslint 'src/**'",
     "emu": "firebase emulators:start --import emudata --export-on-exit emudata"
   },
@@ -27,6 +28,7 @@
     "@babel/core": "^7.19.3",
     "@babel/preset-env": "^7.15.8",
     "@babel/preset-react": "^7.16.5",
+    "@types/node": "24.19.2",
     "@types/react": "^18.0.21",
     "@types/react-dom": "^18.0.6",
     "@types/react-router-dom": "^5.3.2",
@@ -48,7 +50,6 @@
     "webpack-dev-server": "^5.2.6"
   },
   "resolutions": {
-    "@types/node": "^18",
     "@types/react": "^18"
   },
   "name": "dnd35-character-database",
