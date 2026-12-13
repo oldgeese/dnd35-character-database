@@ -58,6 +58,7 @@
   "name": "dnd35-character-database",
   "version": "1.0.0",
   "main": "./src/index.tsx",
+  "type": "module",
   "engines": {
     "node": ">=24.3.0"
   },
