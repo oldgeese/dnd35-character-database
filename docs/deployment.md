@@ -79,7 +79,11 @@ GitHub Actions variables:
 
 ## Tests
 
-`pnpm test` runs the functions unit tests, builds functions, then runs the Firestore and Functions emulators (`firebase emulators:exec`). It needs Java, which `mise install` provides (temurin-21). The Firestore emulator jar (~136MB) is downloaded to `~/.cache/firebase/emulators` on first run. [test.yml](../.github/workflows/test.yml) runs it on pull requests and on pushes to `main`, caching that directory.
+`pnpm test` runs all the tests of the frontend and `functions/`: type checks of the test files and scripts, unit tests, and tests against the Firestore and Functions emulators (`firebase emulators:exec`). The `test` script in `package.json` lists the steps.
+
+The emulator tests need Java, which `mise install` provides (temurin-21). The Firestore emulator jar (~136MB) is downloaded to `~/.cache/firebase/emulators` on first run.
+
+[test.yml](../.github/workflows/test.yml) runs `pnpm lint` and `pnpm test` on pull requests and on pushes to `main`, caching the emulator directory.
 
 ## Password migration
 

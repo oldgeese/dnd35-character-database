@@ -6,7 +6,9 @@
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
     "strict": true,
-    "skipLibCheck": true
+    "erasableSyntaxOnly": true,
+    "skipLibCheck": true,
+    "types": []
   },
   "include": ["./src/**/*"],
   "exclude": ["./src/**/*.test.ts"]

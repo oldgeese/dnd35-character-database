@@ -10,7 +10,7 @@ Uses the five default triage labels: `needs-triage`, `needs-info`, `ready-for-ag
 
 ### Domain docs
 
-Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root, both created when first needed. See `docs/agents/domain.md`.
+Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root, both created when first needed. See `docs/agents/domain.md`.
 
 ## Pull requests
 
@@ -29,3 +29,11 @@ Single-context: one `CONTEXT.md` and `docs/adr/` at the repo root, both created 
 - このループは、新規と未修正の指摘が 0 件になるか、そのすべてをユーザーが「直さない」「先送り」と決めた時点、またはユーザーが打ち切ると決めた時点で終える。
 - ループを打ち切ったら、その時点の `headRefOid` の SHA を打ち切り時点として記録する。
 - マージは、ループが終わり、`headRefOid` の SHA が最後にレビューしたコミットか打ち切り時点と同じ状態で、ユーザーの明示的な了承を得てから行う。
+
+## ドキュメント
+
+`README.md` と `docs/deployment.md` は、セットアップ・開発・テスト・デプロイの手順を説明している。これらの手順を変える PR（`package.json` の scripts、`.github/workflows/`、`firebase.json`、`mise.toml` などの変更）では、同じ PR で両ファイルの該当箇所を更新する。PR を作る前に、両ファイルを読み、変更と食い違う記述が残っていないことを確かめる。
+
+ドキュメントには、何を確かめるか・何が必要か・なぜそうしたかを書く。スクリプトの段階や設定値の一覧は、その設定ファイルを指して済ませる。
+
+`docs/superpowers/` の spec と plan は、書いた時点の作業記録として残す。今の実装を知るときは、コードと上の 2 ファイルを見る。

@@ -7,7 +7,9 @@ type ComputeValueProps = {
   input: boolean
   name: string
   subscribe: string
-  compute: any
+  // The calc* helpers take tuples of different lengths, so no single parameter type fits them all.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  compute: (values: any) => number
 }
 
 const ComputeValue: React.VFC<ComputeValueProps> = ({ input, ...props }) => {

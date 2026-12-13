@@ -1,8 +1,8 @@
-const { execSync } = require('child_process')
-const path = require('path')
-const webpack = require('webpack')
-const CircularDependencyPlugin = require('circular-dependency-plugin')
-const HtmlWebpackPlugin = require('html-webpack-plugin')
+import { execSync } from 'node:child_process'
+import path from 'node:path'
+import CircularDependencyPlugin from 'circular-dependency-plugin'
+import HtmlWebpackPlugin from 'html-webpack-plugin'
+import webpack from 'webpack'
 
 const env = process.env.NODE_ENV || 'production'
 
@@ -66,7 +66,7 @@ plugins.push(
   }),
 )
 
-module.exports = {
+export default {
   // モード値を production に設定すると最適化された状態で、
   // development に設定するとソースマップ有効でJSファイルが出力される
   mode: env,
@@ -75,7 +75,7 @@ module.exports = {
   },
   // Hashed names let firebase.json cache js/ forever and revalidate the rest.
   output: {
-    path: path.join(__dirname, 'public'),
+    path: path.join(import.meta.dirname, 'public'),
     filename: 'js/[name].[contenthash].js',
     // Only js/ and index.html are build output; keep the tracked files in public/.
     clean: { keep: (asset) => !asset.startsWith('js/') && asset !== 'index.html' },
@@ -137,7 +137,7 @@ module.exports = {
   plugins,
   devServer: {
     static: {
-      directory: path.resolve(__dirname, 'public'),
+      directory: path.resolve(import.meta.dirname, 'public'),
     },
     historyApiFallback: true,
     host: '0.0.0.0',

@@ -17,8 +17,8 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
   }
 
   static getDerivedStateFromError(): { hasError: boolean } {
-    console.log("getDerivedStatefromErrorがよばれました。");
-    return { hasError: true };
+    console.log("getDerivedStatefromErrorがよばれました。")
+    return { hasError: true }
   }
 
   componentDidCatch(error: Error, errorInfo: ErrorInfo) {

@@ -13,10 +13,10 @@ import { Character } from '../models'
 import CharacterSheet from '../sheets'
 import { getTitle } from '../utils'
 
-const EditCharForm: React.VFC<{}> = () => {
+const EditCharForm: React.VFC = () => {
   document.querySelector('meta[name="viewport"]')?.setAttribute('content', 'width=1024')
   const { id } = useParams<{id: string}>()
-  const [_, setCharacter] = useState(new Character())
+  const [, setCharacter] = useState(new Character())
   const db = firebase.firestore()
   const [saveFailed, setSaveFailed] = useState(false)
 

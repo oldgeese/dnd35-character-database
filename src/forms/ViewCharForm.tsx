@@ -12,7 +12,7 @@ import { getTitle } from '../utils'
 const ViewCharForm = () => {
   document.querySelector('meta[name="viewport"]')?.setAttribute('content', 'width=1024')
   const { id } = useParams<{id: string}>()
-  const [_, setCharacter] = useState(new Character())
+  const [, setCharacter] = useState(new Character())
   const db = firebase.firestore()
 
   const methods = useForm({
