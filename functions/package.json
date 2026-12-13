@@ -8,6 +8,7 @@
   },
   "scripts": {
     "build": "tsc",
+    "typecheck:test": "tsc -p tsconfig.test.json",
     "migrate": "node scripts/migrate-passwords.ts",
     "restore": "node scripts/restore-passwords.ts",
     "test:unit": "node --test 'src/**/*.test.ts'",
