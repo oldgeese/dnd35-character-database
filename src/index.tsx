@@ -1,4 +1,4 @@
-import { createTheme, ThemeProvider, StyledEngineProvider } from '@mui/material/styles';
+import { createTheme, ThemeProvider, StyledEngineProvider } from '@mui/material/styles'
 import 'firebase/compat/analytics'
 import 'firebase/compat/functions'
 import firebase from 'firebase/compat/app'
@@ -118,7 +118,7 @@ function App() {
         </ErrorBoundary>
       </ThemeProvider>
     </StyledEngineProvider>
-  );
+  )
 }
 
 // Initialize Firebase
