@@ -42,8 +42,6 @@ export default tseslint.config(
       'import-x/order': ['error', { alphabetize: { order: 'asc' } }],
       'import-x/no-extraneous-dependencies': ['error', {
         devDependencies: ['**/*.test.{ts,tsx}'],
-        // src/package.json only marks src as ESM for node:test; dependencies live in the root one.
-        packageDir: import.meta.dirname,
       }],
     },
   },
