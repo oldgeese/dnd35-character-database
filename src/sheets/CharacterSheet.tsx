@@ -59,7 +59,7 @@ const CharacterSheet: React.VFC<CharacterSheetProps> = ({ input, values, ...prop
   const classes = useStyles()
   const { fields: posessions, append, remove, move, insert } = useFieldArray({
     name: "posessions",
-  });
+  })
 
   return (
     <div className={input ? classes.bgslightgray : ''}>

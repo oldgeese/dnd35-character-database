@@ -4,7 +4,7 @@ import React from 'react'
 type LabelProps = {
   align?: string
   className?: string
-  component?: React.ElementType<any>
+  component?: React.ElementType
   children: React.ReactNode
 }
 

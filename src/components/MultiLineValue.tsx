@@ -91,7 +91,7 @@ const MultiLineValue: React.VFC<MultiLineValueProps> = React.memo(({ input, ...p
           </React.Fragment>
         ))}
       </Box>
-    );
+    )
 })
 MultiLineValue.displayName = 'MultiLineValue'
 

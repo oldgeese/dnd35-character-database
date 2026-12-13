@@ -1,7 +1,7 @@
 import { Box, TextField } from '@mui/material'
 import React from 'react'
-import { Skill } from '../models'
 import { Controller, useFormContext } from 'react-hook-form'
+import { Skill } from '../models'
 
 type SkillAbilityValueProps = {
   align: string
