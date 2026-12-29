@@ -83,3 +83,14 @@ test('toFormValues keeps the form defaults separate from the edited values', () 
   assert.equal(control._defaultValues.item?.name, '')
   assert.equal(control._defaultValues.items?.[0]?.name, '')
 })
+
+test('toFormValues copies dates and works without structuredClone', (t) => {
+  const original = globalThis.structuredClone
+  t.after(() => { globalThis.structuredClone = original })
+  Reflect.deleteProperty(globalThis, 'structuredClone')
+
+  const updateTime = new Date('2026-01-02T03:04:05Z')
+  const copy = toFormValues({ updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
+  assert.deepEqual(copy, { updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
+  assert.notEqual(copy.updateTime, updateTime)
+})

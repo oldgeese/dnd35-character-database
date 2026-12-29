@@ -52,5 +52,17 @@ export const matchesCharacterSearch = (char: Character, query: string) => {
 }
 
 // react-hook-form does not copy class instances: its default and current values would be the same
-// object, so edits would never make the form dirty. structuredClone returns plain objects.
-export const toFormValues = <T>(values: T): T => structuredClone(values)
+// object, so edits would never make the form dirty. Copy them into plain objects and arrays.
+// structuredClone would do, but Safari before 15.4 lacks it.
+export const toFormValues = <T>(values: T): T => {
+  const copy = (value: unknown): unknown => {
+    if (value === null || typeof value !== 'object') return value
+    if (value instanceof Date) return new Date(value)
+    if (Array.isArray(value)) return value.map(copy)
+    const source = value as Record<string, unknown>
+    const result: Record<string, unknown> = {}
+    Object.keys(source).forEach((key) => { result[key] = copy(source[key]) })
+    return result
+  }
+  return copy(values) as T
+}
