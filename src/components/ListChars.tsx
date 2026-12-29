@@ -3,7 +3,6 @@ import {
   Avatar,
   Box,
   Button,
-  CircularProgress,
   List,
   ListItem,
   ListItemAvatar,
@@ -22,6 +21,7 @@ import { Link } from 'react-router-dom'
 import { Character } from '../models'
 import { matchesCharacterSearch } from '../utils'
 import DuplicateCharDialog from './DuplicateCharDialog'
+import Loading from './Loading'
 
 type LoadFailedAlertProps = {
   // true when a list is already shown and only its updates stopped
@@ -90,12 +90,7 @@ const ListChars = () => {
 
   if (characters === null) {
     if (loadFailedAlert) return loadFailedAlert
-    return (
-      <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 2, py: 4 }}>
-        <CircularProgress size={24} />
-        <Typography color="text.secondary">読み込み中...</Typography>
-      </Box>
-    )
+    return <Loading />
   }
 
   const noMatch = characters.length > 0 && filtered.length === 0
