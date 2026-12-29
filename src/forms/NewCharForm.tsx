@@ -10,7 +10,7 @@ import {
 } from '../components'
 import { Character } from '../models'
 import CharacterSheet from '../sheets'
-import { getTitle } from '../utils'
+import { getTitle, toFormValues } from '../utils'
 
 const NewCharForm = () => {
   document.querySelector('meta[name="viewport"]')?.setAttribute('content', 'width=1024')
@@ -21,7 +21,7 @@ const NewCharForm = () => {
   document.title = getTitle(new Character())
 
   const methods = useForm({
-    defaultValues: new Character(),
+    defaultValues: toFormValues(new Character()),
     resolver: yupResolver(schema),
   })
   const { control, formState:{isSubmitting, errors}, handleSubmit, getValues } = methods

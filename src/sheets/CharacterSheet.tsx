@@ -17,6 +17,7 @@ import {
   Label2,
   MultiLineValue,
   SkillAbilityValue,
+  SkillComputeValue,
   SkillNameValue,
   Value,
 } from '../components'
@@ -30,7 +31,6 @@ import {
   calcInitiative,
   calcModifier,
   calcSavingThrow,
-  calcSkillModifier,
   getAbilityPosition,
   getSTCorrespondingAbility,
 } from '../utils'
@@ -874,14 +874,7 @@ const CharacterSheet: React.VFC<CharacterSheetProps> = ({ input, values, ...prop
                 </Grid>
                 <Grid container item xs={1} justifyContent="center" alignItems="center">
                   <Grid item xs={9}>
-                    <ComputeValue
-                      name={`skills.${index}.skillModifier`}
-                      input={input}
-                      subscribe={`abilities.${getAbilityPosition(skill.ability)}.score,skills.${index}.ranks,skills.${index}.penalty,skills.${index}.miscModifier`}
-                      compute={calcSkillModifier}
-                      {...props}
-                      align="center"
-                    />
+                    <SkillComputeValue index={index} field="skillModifier" input={input} {...props} align="center" />
                   </Grid>
                   <Grid item xs={3}>
                     <Label align="center">=</Label>
@@ -889,14 +882,7 @@ const CharacterSheet: React.VFC<CharacterSheetProps> = ({ input, values, ...prop
                 </Grid>
                 <Grid container item xs={1} justifyContent="center" alignItems="center">
                   <Grid item xs={9}>
-                    <ComputeValue
-                      name={`skills.${index}.abilityModifier`}
-                      input={input}
-                      subscribe={`abilities.${getAbilityPosition(skill.ability)}.score`}
-                      compute={calcModifier}
-                      {...props}
-                      align="center"
-                    />
+                    <SkillComputeValue index={index} field="abilityModifier" input={input} {...props} align="center" />
                   </Grid>
                   <Grid item xs={3}>
                     <Label align="center">+</Label>

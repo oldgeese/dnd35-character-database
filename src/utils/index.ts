@@ -26,6 +26,10 @@ export const calcGrappleModifier = ([bab, str, size, misc]: [string, string, str
   + Number(size) + Number(misc)
 export const calcSkillModifier = ([ability, rank, penalty, misc]: [string, string, string, string]) => calcModifier([ability])
   + Number(rank) + Number(penalty) + Number(misc)
+// For a custom skill whose ability is blank or not recognised. A row with no numbers stays blank.
+export const calcSkillModifierWithoutAbility = (xs: string[]) => xs.every((x) => x === '')
+  ? ''
+  : xs.reduce((acc, cur) => acc + Number(cur), 0)
 
 export const getHomeTitle = () => 'D&D 3.5版 キャラクターデータベース' + (process.env.FIREBASE_ENV === 'dev' ? '(開発用)' : '')
 export const getTitle = (char: Character) => ( char.pcName === '' ? '名前なし' : char.pcName ) + ' - ' + getHomeTitle()
@@ -49,4 +53,20 @@ export const matchesCharacterSearch = (char: Character, query: string) => {
   const q = normalizeForSearch(query)
   if (q === '') return true
   return [char.pcName, char.plName, char.classLevel].some((field) => normalizeForSearch(field).includes(q))
+}
+
+// react-hook-form does not copy class instances: its default and current values would be the same
+// object, so edits would never make the form dirty. Copy them into plain objects and arrays.
+// structuredClone would do, but Safari before 15.4 lacks it.
+export const toFormValues = <T>(values: T): T => {
+  const copy = (value: unknown): unknown => {
+    if (value === null || typeof value !== 'object') return value
+    if (value instanceof Date) return new Date(value)
+    if (Array.isArray(value)) return value.map(copy)
+    const source = value as Record<string, unknown>
+    const result: Record<string, unknown> = {}
+    Object.keys(source).forEach((key) => { result[key] = copy(source[key]) })
+    return result
+  }
+  return copy(values) as T
 }

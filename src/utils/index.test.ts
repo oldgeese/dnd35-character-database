@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createFormControl } from 'react-hook-form'
 import type { Character } from '../models'
-import { matchesCharacterSearch } from './index.ts'
+import { calcSkillModifierWithoutAbility, matchesCharacterSearch, toFormValues } from './index.ts'
 
 // Only the searched fields matter; the cast keeps fixtures short.
 const char = (fields: Record<string, unknown>) => fields as unknown as Character
@@ -65,4 +66,38 @@ test('non-string, non-number fields never match', () => {
   assert.equal(matches({ pcName: null, plName: undefined, classLevel: ['ファイター'] }, 'ファイター'), false)
   assert.equal(matches({ pcName: null }, 'null'), false)
   assert.equal(matches({}, 'undefined'), false)
+})
+
+test('toFormValues keeps the form defaults separate from the edited values', () => {
+  class Item { name = '' }
+  class Sheet {
+    pcName = ''
+    item = new Item()
+    items = [new Item()]
+  }
+  const { control, setValue } = createFormControl({ defaultValues: toFormValues(new Sheet()) })
+  setValue('pcName', 'a')
+  setValue('item.name', 'b')
+  setValue('items.0.name', 'c')
+  assert.equal(control._defaultValues.pcName, '')
+  assert.equal(control._defaultValues.item?.name, '')
+  assert.equal(control._defaultValues.items?.[0]?.name, '')
+})
+
+test('toFormValues copies dates and works without structuredClone', (t) => {
+  const original = globalThis.structuredClone
+  t.after(() => { globalThis.structuredClone = original })
+  Reflect.deleteProperty(globalThis, 'structuredClone')
+
+  const updateTime = new Date('2026-01-02T03:04:05Z')
+  const copy = toFormValues({ updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
+  assert.deepEqual(copy, { updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
+  assert.notEqual(copy.updateTime, updateTime)
+})
+
+test('a skill without a known ability totals its other values, and an empty row stays blank', () => {
+  assert.equal(calcSkillModifierWithoutAbility(['6', '-1', '2']), 7)
+  assert.equal(calcSkillModifierWithoutAbility(['6', '', '']), 6)
+  assert.equal(calcSkillModifierWithoutAbility(['0', '', '']), 0)
+  assert.equal(calcSkillModifierWithoutAbility(['', '', '']), '')
 })
