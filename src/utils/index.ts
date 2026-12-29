@@ -46,8 +46,8 @@ const toSearchableText = (s: unknown) => {
 const normalizeForSearch = (s: unknown) => toSearchableText(s)
   .normalize('NFKC')
   .toLowerCase()
-  // Separators people may or may not type: whitespace, ・ (NFKC also maps ･), = and /
-  .replace(/[\s・=/]/g, '')
+  // Separators people may or may not type: whitespace, middle dots (NFKC maps ･ to ・), bullets, = and /
+  .replace(/[\s・·‧•=/]/g, '')
 
 export const matchesCharacterSearch = (char: Character, query: string) => {
   const q = normalizeForSearch(query)

@@ -56,6 +56,16 @@ test('ignores whitespace, ・, = and / in both query and field', () => {
   assert.equal(matches({ pcName: 'ジョン　スミス' }, 'ジョン スミス'), true)
 })
 
+test('ignores other middle dots and bullets in names and queries', () => {
+  for (const dot of ['·', '‧', '•']) {
+    const name = `ジョン${dot}スミス`
+    assert.equal(matches({ pcName: name }, 'ジョンスミス'), true)
+    assert.equal(matches({ pcName: name }, 'ジョン・スミス'), true)
+    assert.equal(matches({ plName: 'ジョンスミス' }, name), true)
+    assert.equal(matches({}, dot), true)
+  }
+})
+
 // The fields are typed string, but stored data may hold numbers, so keep them searchable.
 test('numeric fields are searchable', () => {
   assert.equal(matches({ classLevel: 5 }, '5'), true)
