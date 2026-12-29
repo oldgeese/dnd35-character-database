@@ -26,6 +26,10 @@ export const calcGrappleModifier = ([bab, str, size, misc]: [string, string, str
   + Number(size) + Number(misc)
 export const calcSkillModifier = ([ability, rank, penalty, misc]: [string, string, string, string]) => calcModifier([ability])
   + Number(rank) + Number(penalty) + Number(misc)
+// For a custom skill whose ability is blank or not recognised. A row with no numbers stays blank.
+export const calcSkillModifierWithoutAbility = (xs: string[]) => xs.every((x) => x === '')
+  ? ''
+  : xs.reduce((acc, cur) => acc + Number(cur), 0)
 
 export const getHomeTitle = () => 'D&D 3.5版 キャラクターデータベース' + (process.env.FIREBASE_ENV === 'dev' ? '(開発用)' : '')
 export const getTitle = (char: Character) => ( char.pcName === '' ? '名前なし' : char.pcName ) + ' - ' + getHomeTitle()

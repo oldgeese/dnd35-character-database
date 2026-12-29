@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { createFormControl } from 'react-hook-form'
 import type { Character } from '../models'
-import { matchesCharacterSearch, toFormValues } from './index.ts'
+import { calcSkillModifierWithoutAbility, matchesCharacterSearch, toFormValues } from './index.ts'
 
 // Only the searched fields matter; the cast keeps fixtures short.
 const char = (fields: Record<string, unknown>) => fields as unknown as Character
@@ -93,4 +93,11 @@ test('toFormValues copies dates and works without structuredClone', (t) => {
   const copy = toFormValues({ updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
   assert.deepEqual(copy, { updateTime, tags: ['a'], image: null, rank: 1, classSkill: false })
   assert.notEqual(copy.updateTime, updateTime)
+})
+
+test('a skill without a known ability totals its other values, and an empty row stays blank', () => {
+  assert.equal(calcSkillModifierWithoutAbility(['6', '-1', '2']), 7)
+  assert.equal(calcSkillModifierWithoutAbility(['6', '', '']), 6)
+  assert.equal(calcSkillModifierWithoutAbility(['0', '', '']), 0)
+  assert.equal(calcSkillModifierWithoutAbility(['', '', '']), '')
 })

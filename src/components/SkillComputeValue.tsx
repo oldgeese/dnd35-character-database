@@ -1,7 +1,12 @@
 import React from 'react'
 import { useFormContext, useWatch } from 'react-hook-form'
 
-import { calcModifier, calcSkillModifier, getAbilityPosition } from '../utils'
+import {
+  calcModifier,
+  calcSkillModifier,
+  calcSkillModifierWithoutAbility,
+  getAbilityPosition,
+} from '../utils'
 import ComputeValue from './ComputeValue'
 
 type SkillComputeValueProps = {
@@ -16,18 +21,30 @@ const SkillComputeValue = ({ index, field, ...props }: SkillComputeValueProps) =
   const { control } = useFormContext()
   const skill = `skills.${index}`
   const ability = useWatch({ control, name: `${skill}.ability` })
-  const score = `abilities.${getAbilityPosition(ability)}.score`
+  const position = getAbilityPosition(ability)
+  const name = `${skill}.${field}`
+  const others = `${skill}.ranks,${skill}.penalty,${skill}.miscModifier`
 
-  return field === 'abilityModifier'
-    ? <ComputeValue name={`${skill}.abilityModifier`} subscribe={score} compute={calcModifier} {...props} />
-    : (
+  // The keys remount ComputeValue when the ability becomes known or unknown, so it always recomputes
+  if (position === undefined) {
+    return (
       <ComputeValue
-        name={`${skill}.skillModifier`}
-        subscribe={`${score},${skill}.ranks,${skill}.penalty,${skill}.miscModifier`}
-        compute={calcSkillModifier}
+        key="unknown"
+        name={name}
+        subscribe={others}
+        compute={(xs: string[]) => {
+          const total = calcSkillModifierWithoutAbility(xs)
+          return field === 'abilityModifier' && total !== '' ? 0 : total
+        }}
         {...props}
       />
     )
+  }
+
+  const score = `abilities.${position}.score`
+  return field === 'abilityModifier'
+    ? <ComputeValue key="known" name={name} subscribe={score} compute={calcModifier} {...props} />
+    : <ComputeValue key="known" name={name} subscribe={`${score},${others}`} compute={calcSkillModifier} {...props} />
 }
 
 export default SkillComputeValue
