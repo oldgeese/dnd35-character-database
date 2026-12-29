@@ -50,3 +50,7 @@ export const matchesCharacterSearch = (char: Character, query: string) => {
   if (q === '') return true
   return [char.pcName, char.plName, char.classLevel].some((field) => normalizeForSearch(field).includes(q))
 }
+
+// react-hook-form does not copy class instances: its default and current values would be the same
+// object, so edits would never make the form dirty. structuredClone returns plain objects.
+export const toFormValues = <T>(values: T): T => structuredClone(values)

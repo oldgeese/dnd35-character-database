@@ -10,6 +10,7 @@ import {
 } from '../components'
 import { Character } from '../models'
 import CharacterSheet from '../sheets'
+import { toFormValues } from '../utils'
 
 type LoadedFormProps = {
   id: string
@@ -20,7 +21,7 @@ const LoadedForm = ({ id, character }: LoadedFormProps) => {
   const [saveFailed, setSaveFailed] = useState(false)
 
   const methods = useForm({
-    defaultValues: character,
+    defaultValues: toFormValues(character),
   })
   const { control, formState:{isSubmitting, errors}, handleSubmit, getValues, setError } = methods
 

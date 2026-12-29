@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { createFormControl } from 'react-hook-form'
 import type { Character } from '../models'
-import { matchesCharacterSearch } from './index.ts'
+import { matchesCharacterSearch, toFormValues } from './index.ts'
 
 // Only the searched fields matter; the cast keeps fixtures short.
 const char = (fields: Record<string, unknown>) => fields as unknown as Character
@@ -65,4 +66,20 @@ test('non-string, non-number fields never match', () => {
   assert.equal(matches({ pcName: null, plName: undefined, classLevel: ['ファイター'] }, 'ファイター'), false)
   assert.equal(matches({ pcName: null }, 'null'), false)
   assert.equal(matches({}, 'undefined'), false)
+})
+
+test('toFormValues keeps the form defaults separate from the edited values', () => {
+  class Item { name = '' }
+  class Sheet {
+    pcName = ''
+    item = new Item()
+    items = [new Item()]
+  }
+  const { control, setValue } = createFormControl({ defaultValues: toFormValues(new Sheet()) })
+  setValue('pcName', 'a')
+  setValue('item.name', 'b')
+  setValue('items.0.name', 'c')
+  assert.equal(control._defaultValues.pcName, '')
+  assert.equal(control._defaultValues.item?.name, '')
+  assert.equal(control._defaultValues.items?.[0]?.name, '')
 })
